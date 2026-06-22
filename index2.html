@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Приглашение на свадьбу</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f0f4f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 15px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .image-area {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            width: 100%;
+        }
+
+        /* Стили кнопок для смартфонов */
+        .btn {
+            cursor: pointer;
+            padding: 20px 16px;
+            font-size: 18px;
+            line-height: 1.2;
+            font-weight: bold;
+            background: transparent;
+            border: 2px solid #000000;
+            color: #ff6b6b;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 50px; /* Минимальная высота для удобного тапа */
+        }
+
+        #btn-left, #btn-right {
+            position: absolute;
+            top: 42%;
+            width: 44%;
+            z-index: 10;
+        }
+
+        #btn-left {
+            left: 8%;
+            text-align: left;
+        }
+
+        #btn-right {
+            right: 8%;
+            text-align: right;
+        }
+
+        /* Кнопка «Назад» */
+        #back-btn {
+            cursor: pointer;
+            padding: 16px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            background: transparent;
+            border: 2px solid #000000;
+            color: #333333;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            user-select: none;
+            display: none;
+            margin: 25px auto;
+            max-width: 220px;
+            min-height: 50px;
+        }
+
+        /* Эффекты при взаимодействии */
+        .btn:hover, .btn:focus {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+            opacity: 0.8;
+        }
+
+        /* Сообщение об ошибке */
+        #error-msg {
+            display: none;
+            text-align: center;
+            color: #d32f2f;
+            margin-top: 15px;
+            font-size: 14px;
+            background: #fff3cd;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #ffeeba;
+        }
+
+        /* Адаптация для смартфонов */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            img {
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            #btn-left, #btn-right {
+                top: 40%;
+                width: 46%;
+                padding: 18px 10px;
+                font-size: 16px;
+            }
+
+            #back-btn {
+                font-size: 16px;
+                padding: 14px 20px;
+            }
+        }
+
+        /* Для очень маленьких экранов (до 360 px) */
+        @media (max-width: 360px) {
+            #btn-left, #btn-right {
+                top: 38%;
+                width: 48%;
+                padding: 16px 8px;
+                font-size: 14px;
+            }
+
+            #back-btn {
+                font-size: 14px;
+                padding: 12px 16px;
+            }
+
+            .container {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="image-area">
+        <!-- Первая картинка (приглашение) -->
+        <img id="invite-image" src="invite.png" alt="Приглашение на свадьбу" onerror="showError(this)">
+        <div id="error-msg">
+            Не удалось загрузить картинку <code>invite.png</code>. Положите файл в ту же папку, что и этот HTML, или замените <code>src="invite.png"</code> на прямую ссылку на ваше изображение.
+        </div>
+
+        <!-- Кнопки-зоны поверх картинки -->
+        <div class="btn" id="btn-left" onclick="switchImage('yes')">Да</div>
+        <div class="btn" id="btn-right" onclick="switchImage('no')">Нет</div>
+    </div>
+
+    <!-- Кнопка «Назад» -->
+    <div id="back-btn" onclick="switchImageBack()">назад</div>
+</div>
+
+<script>
+    const img = document.getElementById('invite-image');
+    const btnLeft = document.getElementById('btn-left');
+    const btnRight = document.getElementById('btn-right');
+    const backBtn = document.getElementById('back-btn');
+
+    // Переменная для отслеживания состояния
+    let isFirstImage = true;
+
+    function switchImage(response) {
+        if (isFirstImage) {
+            // Переключаем на вторую картинку
+            img.src = 'second-image.png';
+            isFirstImage = false;
+            updateUI();
+        }
+    }
+
+    function switchImageBack() {
+        // Возвращаем первую картинку
+        img.src = 'invite.png';
+        isFirstImage = true;
+        updateUI();
+    }
+
+    function updateUI() {
+        if (!isFirstImage) {
+            // На второй картинке: скрываем кнопки выбора, показываем «Назад»
+            btnLeft.style.display = 'none';
+            btnRight.style.display = 'none';
+            backBtn.style.display = 'block';
+        } else {
+            // На первой картинке: показываем кнопки выбора, скрываем «Назад»
+            btnLeft.style.display = 'flex';
+            btnRight.style.display = 'flex';
+            backBtn.style.display = 'none';
+        }
+    }
+
+    function showError(element) {
+        const msg = document.getElementById('error-msg');
+        if (msg) msg.style.display = 'block';
+        if (element) element.style.display = 'none';
+    }
+
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        updateUI();
+    });
+</script>
+
+</body>
+</html>
